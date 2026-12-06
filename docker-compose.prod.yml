@@ -1,22 +1,4 @@
 services:
-  mysql:
-    image: mysql:8.0
-    container_name: cinema_mysql
-    restart: unless-stopped
-    environment:
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
-      MYSQL_DATABASE: ${MYSQLDATABASE}
-      MYSQL_USER: ${MYSQLUSER}
-      MYSQL_PASSWORD: ${MYSQLPASSWORD}
-    volumes:
-      - mysql_data:/var/lib/mysql
-    networks:
-      - cinema_network
-    healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD}"]
-      interval: 10s
-      timeout: 20s
-      retries: 10
 
   app:
     image: dreed49/cinema-booking:latest
@@ -39,9 +21,7 @@ services:
       TZ: Asia/Ho_Chi_Minh
       JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Ho_Chi_Minh
 
-    depends_on:
-      mysql:
-        condition: service_healthy
+
 
     networks:
       - cinema_network
@@ -64,8 +44,7 @@ services:
     networks:
       - cinema_network
 
-volumes:
-  mysql_data:
+
 
 networks:
   cinema_network:
