@@ -21,9 +21,7 @@ services:
       retries: 10
 
   app:
-    build:
-      context: .
-      dockerfile: docker/Dockerfile
+    image: dreed49/cinema-booking:latest
     container_name: cinema_app
     restart: unless-stopped
     ports:
