@@ -21,7 +21,7 @@ jobs:
           username: ${{ secrets.EC2_USER }}
           key: ${{ secrets.EC2_SSH_KEY }}
           script: |
-            cd ~/Cinema-Booking
+            cd /home/ubuntu/Cinema_management_system
             git pull origin main
             docker compose -f docker-compose.prod.yml build frontend || sudo docker compose -f docker-compose.prod.yml build frontend
             docker compose -f docker-compose.prod.yml up -d --no-deps frontend || sudo docker compose -f docker-compose.prod.yml up -d --no-deps frontend

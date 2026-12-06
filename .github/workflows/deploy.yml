@@ -7,7 +7,8 @@ on:
       - main
     paths:
       - 'cinema-booking/**'
-      - '.github/workflows/backend-deploy.yml'
+      - 'docker-compose.prod.yml'
+      - '.github/workflows/deploy.yml'
 
 jobs:
   deploy:
@@ -16,10 +17,10 @@ jobs:
 
     steps:
       - name: Checkout source code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Login Docker Hub
-        uses: docker/login-action@v3
+        uses: docker/login-action@v4
         with:
           username: ${{ secrets.DOCKER_USERNAME }}
           password: ${{ secrets.DOCKER_PASSWORD }}
@@ -44,7 +45,7 @@ jobs:
           script: |
             set -e
 
-            cd ~/Cinema-Booking
+            cd /home/ubuntu/Cinema_management_system
 
             git pull origin main
 

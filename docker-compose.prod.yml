@@ -19,30 +19,30 @@ services:
       retries: 10
 
   app:
-    build:
-      context: ./cinema-booking
-      dockerfile: docker/Dockerfile
+    image: dreed49/cinema-booking:latest
     container_name: cinema_app
     restart: unless-stopped
     environment:
       SPRING_PROFILES_ACTIVE: prod
-      # MySQL - khớp với application.yml
+
       MYSQLHOST: mysql
       MYSQLPORT: 3306
       MYSQLDATABASE: ${MYSQLDATABASE}
       MYSQLUSER: ${MYSQLUSER}
       MYSQLPASSWORD: ${MYSQLPASSWORD}
-      # CORS
+
       CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS}
-      # VNPay
+
       VNPAY_RETURN_URL: ${VNPAY_RETURN_URL}
       VNPAY_FRONTEND_RETURN_URL: ${VNPAY_FRONTEND_RETURN_URL}
-      # Timezone
+
       TZ: Asia/Ho_Chi_Minh
       JAVA_TOOL_OPTIONS: -Duser.timezone=Asia/Ho_Chi_Minh
+
     depends_on:
       mysql:
         condition: service_healthy
+
     networks:
       - cinema_network
 
