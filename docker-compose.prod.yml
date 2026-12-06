@@ -7,7 +7,7 @@ services:
     environment:
       SPRING_PROFILES_ACTIVE: prod
 
-      MYSQLHOST: mysql
+      MYSQLHOST: ${MYSQLHOST}
       MYSQLPORT: 3306
       MYSQLDATABASE: ${MYSQLDATABASE}
       MYSQLUSER: ${MYSQLUSER}
